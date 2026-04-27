@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday</title>
+
+<link rel="stylesheet" href="main.css">
+<link href="https://fonts.googleapis.com/css2?family=Princess+Sofia&family=Literata:ital,wght@0,400&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<section class="header">
+
+  <h1>Carmen's Birthday Party</h1>
+  <div class="line"></div>
+
+  <div class="content">
+
+    <!-- FOTO -->
+    <div class="photo">
+      <img src="foto.png">
+
+      <!-- HIASAN FOTO -->
+      <img src="pita.png" class="deco ribbon">
+      <img src="cat.png" class="deco sticker">
+    </div>
+
+    <!-- TEXT BOX -->
+    <div class="text-box">
+      <h3>Hi Friends!!</h3>
+      <p>
+        i'm turning 20 this March and I can't wait to celebrate with all of you!
+        Let's make unforgettable memories together at my birthday party!
+      </p>
+
+      <!-- HIASAN TEXT -->
+      <img src="kancing.png" class="deco flower">
+    </div>
+
+  </div>
+
+  <!-- INFO -->
+  <div class="info">
+    Saturday, March 28th | At my house
+  </div>
+
+</section>
+
+<section class="gallery-stage">
+
+    <!-- HIJAU GELOMBANG -->
+    <div class="wave-top">
+        <img src="hijau.png" class="wave-img">
+    </div>
+
+  <div class="gs-content">
+
+    <!-- PHOTO GALLERY -->
+    <div class="gallery">
+      <h2>Photo Gallery</h2>
+
+      <div class="grid">
+        <img src="carmen 1.png">
+        <img src="carmen 3.png">
+        <img src="carmen 2.png">
+        <img src="carmen 4.png">
+      </div>
+    </div>
+
+    <!-- SPECIAL STAGE -->
+    <div class="stage">
+      <h2>Special Stage</h2>
+
+      <ul>
+        <li>- Hearts2Hearts -</li>
+        <li>- IVE -</li>
+        <li>- Niki Zefanya -</li>
+        <li>- Ariana Grande -</li>
+        <li>- Pamungkas -</li>
+        <li>- Tori Kelly -</li>
+        <li>- Kehlani -</li>
+        <li>- Bruno Mars -</li>
+        <li>- Aespa -</li>
+      </ul>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="rundown">
+    <div class="wave-top">
+        <img src="runred.png" class="wave-img">
+        <h2 class="rd-title">Rundown</h2>
+    </div>
+
+  <div class="rd-content">
+
+    <div class="rd-photo">
+      <img src="run.png" alt="Rundown Image">
+    </div>
+
+    <ul class="rd-list">
+      <li>16.00 — Welcome</li>
+      <li>17.00 — Cutting Cake</li>
+      <li>18.00 — Fun Games</li>
+      <li>20.00 — Special Stage</li>
+      <li>22.00 — Photo Session</li>
+      <li>23.00 — Closing</li>
+    </ul>
+
+  </div>
+
+</section>
+
+<script>
+
+const items = document.querySelectorAll(".grid img, .rd-list li");
+
+items.forEach((el, i) => {
+  el.style.opacity = 0;
+  setTimeout(() => {
+    el.style.transition = "0.5s";
+    el.style.opacity = 1;
+  }, i * 200);
+});
+</script>
+
+<section class="message-section">
+
+  <!-- HEADER HIJAU -->
+  <div class="wave-top">
+    <img src="bates.png" class="wave-img">
+    <h2 class="msg-title">Birthday Massage</h2>
+  </div>
+
+  <!-- SLIDER -->
+  <div class="slider">
+
+    <!-- PANAH -->
+    <img src="kiri.png" class="arrow left" onclick="prevSlide()">
+    <img src="kanan.png" class="arrow right" onclick="nextSlide()">
+
+    <div class="slides">
+
+      <!-- SLIDE 1 -->
+      <div class="card">
+        <div class="card-left">
+          <img src="castella.png">
+          <p>28 march 2026</p>
+        </div>
+
+        <div class="card-right">
+          <h3>The Sweet Letter</h3>
+          <p>
+           Happy birthday, eonnie! I seriously don’t know what I would do without you. You’re not just a friend to me, you’re literally the older sister I chose in this life. Thank you for always listening to my random stories, supporting me, and making every moment feel special. I hope this year brings you endless happiness, success, and all the things your heart has been wishing for. Castella Forever 💗💗💗
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FORM -->
+  <div class="form-box">
+
+    <h3>Leave a Massage</h3>
+
+    <div class="form-content">
+
+      <!-- upload -->
+      <div class="upload-box">
+        <img src="upload.png">
+      </div>
+
+      <!-- input -->
+      <div class="inputs">
+        <input type="text" placeholder="Your Name...">
+        <textarea placeholder="Massage..."></textarea>
+        <button>Send</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+let index = 0;
+const slides = document.querySelector(".slides");
+
+function showSlide() {
+  slides.style.transform = `translateX(-${index * 100}%)`;
+}
+
+function nextSlide() {
+  const total = document.querySelectorAll(".card").length;
+  index = (index + 1) % total;
+  showSlide();
+}
+
+function prevSlide() {
+  const total = document.querySelectorAll(".card").length;
+  index = (index - 1 + total) % total;
+  showSlide();
+}
+
+// =======================
+// FORM FUNCTION
+// =======================
+
+const fileInput = document.createElement("input");
+fileInput.type = "file";
+fileInput.accept = "image/*";
+
+const uploadBox = document.querySelector(".upload-box");
+let selectedImage = "";
+
+// klik upload box
+uploadBox.addEventListener("click", () => {
+  fileInput.click();
+});
+
+// preview gambar
+fileInput.addEventListener("change", function () {
+  const file = this.files[0];
+  if (file) {
+    selectedImage = URL.createObjectURL(file);
+    uploadBox.innerHTML = `<img src="${selectedImage}" style="width:100%; height:100%; object-fit:cover; border-radius:15px;">`;
+  }
+});
+
+// tombol send
+document.querySelector(".inputs button").addEventListener("click", () => {
+  const name = document.querySelector(".inputs input").value;
+  const message = document.querySelector(".inputs textarea").value;
+
+  if (!name || !message || !selectedImage) {
+    alert("Isi semua dulu ya!");
+    return;
+  }
+
+  const newCard = document.createElement("div");
+  newCard.classList.add("card");
+
+  newCard.innerHTML = `
+    <div class="card-left">
+      <img src="${selectedImage}">
+      <p>${name}</p>
+    </div>
+    <div class="card-right">
+      <h3>The Sweet Letter</h3>
+      <p>${message}</p>
+    </div>
+  `;
+
+  slides.appendChild(newCard);
+
+  // reset form
+  document.querySelector(".inputs input").value = "";
+  document.querySelector(".inputs textarea").value = "";
+  uploadBox.innerHTML = `<img src="upload.png">`;
+  selectedImage = "";
+
+  alert("Message berhasil ditambahkan!");
+});
+</script>
+
+</body>
+</html>

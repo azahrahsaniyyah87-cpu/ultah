@@ -1,0 +1,429 @@
+body {
+  margin: 0;
+  background: #efe3c2;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* HEADER */
+.header {
+  background: #c61c1c;
+  margin: 20px;
+  padding: 40px 20px 90px;
+  border-radius: 25px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+}
+
+/* SCALLOP */
+.header::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 0;
+  width: 100%;
+  height: 30px;
+
+  background:
+    radial-gradient(circle at 15px -8px, transparent 15px, #efe3c2 16px) repeat-x;
+
+  background-size: 30px 30px;
+}
+
+
+/* TITLE */
+.header h1 {
+  font-family: 'Princess Sofia', cursive;
+  font-size: 32px;
+
+  text-shadow:
+    2px 2px 0 #a51414,
+    4px 4px 0 #7a0f0f;
+}
+
+/* LINE */
+.line {
+  width: 80%;
+  height: 2px;
+  background: #f5d6a0;
+  margin: 10px auto 30px;
+}
+
+/* CONTENT */
+.content {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* FOTO */
+.photo {
+  position: relative;
+}
+
+.photo img:first-child {
+  width: 200px;
+  border-radius: 15px;
+  border: 6px solid #f5d6a0;
+}
+
+/* TEXT BOX */
+.text-box {
+  font-family: 'Literata', cursive;
+  position: relative;
+  background: #efe3c2;
+  color: #333;
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 320px;
+
+  border: 4px solid #c61c1c;
+  box-shadow: 0 0 0 6px #f5d6a0;
+}
+
+/* INFO */
+.info {
+  margin-top: 40px;
+  background: #9ac24c;
+  padding: 12px 30px;
+  border-radius: 30px;
+  display: inline-block;
+  font-weight: bold;
+}
+
+/* ================= */
+/* HIASAN */
+/* ================= */
+.deco {
+  position: absolute;
+}
+
+/* pita atas foto */
+.ribbon {
+  width: 60px;
+  top: -15px;
+  right: -10px;
+}
+
+/* sticker bawah foto */
+.sticker {
+  width: 70px;
+  bottom: -20px;
+  left: -20px;
+}
+
+/* bunga di text box */
+.flower {
+  width: 40px;
+  top: -15px;
+  right: -15px;
+}
+
+/* ========================= */
+/* SECTION GALLERY + STAGE */
+/* ========================= */
+
+.gallery-stage {
+  background: #efe3c2;
+  position: relative;
+  padding-bottom: 50px;
+}
+
+/* GELOMBANG HIJAU */
+.wave-img,
+.wave-divider {
+  width: 100%;
+  display: block;
+}
+
+/* CONTENT */
+.gs-content {
+  display: flex;
+  justify-content: space-around;
+  padding: 60px 20px;
+  flex-wrap: wrap;
+}
+
+/* GALLERY */
+.gallery h2,
+.stage h2, ul {
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: 'Literata', cursive;
+  color: #9ac24c;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 120px);
+  gap: 15px;
+}
+
+.grid img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 4px solid #9ac24c;
+}
+
+/* STAGE */
+.stage ul {
+  list-style: none;
+  padding: 0;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.rundown {
+  background: #efe3c2;
+  text-align: center;
+  padding: 0; /* hilangkan padding atas */
+}
+
+.rd-content {
+  display: flex;
+  justify-content: center;
+  align-items: center; /* 🔥 bikin sejajar tengah */
+  gap: 60px;
+  padding: 60px 20px;
+  flex-wrap: wrap;
+}
+
+
+/* 🖼️ image title */
+.wave-img,
+.wave-divider {
+  width: 100%;
+  display: block;
+}
+
+.wave-top {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+}
+
+.rd-title {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  font-family: 'Princess Sofia', cursive;
+  font-size: 36px;
+  color: #fff;
+
+   text-shadow: 
+    2px 2px 0 #a51414,
+    4px 4px 8px rgba(0,0,0,0.4);
+
+}
+.wave-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+
+/* gambar kiri */
+.rd-photo img {
+  width: 220px;
+  height: auto;
+  border-radius: 15px;
+  border: 6px solid #fff;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+/* list rundown */
+.rd-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  font-family: 'Literata', serif;
+}
+
+.rd-list li {
+  margin: 12px 0;
+  font-size: 18px;
+  color: #9ac24c;
+}
+
+.rd-list li:hover {
+  transform: translateX(5px);
+  color: #f5d6a0;
+}
+
+/* ===================== */
+/* MESSAGE SECTION */
+/* ===================== */
+
+.message-section {
+  text-align: center;
+  padding-bottom: 60px;
+}
+
+/* title di atas wave */
+.msg-title {
+  position: absolute;
+  top: 38%;
+  width: 100%;
+  font-family: 'Princess Sofia', cursive;
+  color: white;
+   text-shadow: 
+    4px 4px 8px rgba(0,0,0,0.4);
+}
+
+.wave-top {
+  position: relative;
+}
+
+/* SLIDER */
+.slider {
+  position: relative;
+  margin: 50px auto;
+  width: 80%;
+  overflow: hidden;
+}
+
+/* slides container */
+.slides {
+  display: flex;
+  transition: 0.5s;
+}
+
+/* CARD */
+.card {
+  min-width: 100%;
+  display: flex;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* kiri */
+.card-left {
+  background: #c61c1c;
+  padding: 20px;
+  color: white;
+  text-align: center;
+}
+
+.card-left img {
+  width: 150px;
+  border-radius: 10px;
+  border: 4px solid #fff;
+}
+
+/* kanan */
+.card-right {
+  padding: 20px;
+  text-align: left;
+  font-family: 'Literata', serif;
+}
+
+.card-right h3 {
+  color: #c61c1c;
+}
+
+/* PANAH */
+.arrow {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.left {
+  left: -50px;
+}
+
+.right {
+  right: -50px;
+}
+
+/* ===================== */
+/* FORM */
+/* ===================== */
+
+.form-box {
+  background: #c61c1c;
+  margin: 50px auto;
+  padding: 40px;
+  border-radius: 25px;
+  width: 80%;
+  color: white;
+}
+
+/* judul garis kiri kanan */
+.form-box h3 {
+  position: relative;
+  display: inline-block;
+}
+
+.form-box h3::before,
+.form-box h3::after {
+  content: "";
+  display: inline-block;
+  width: 80px;
+  height: 2px;
+  background: white;
+  margin: 0 10px;
+  vertical-align: middle;
+}
+
+/* isi form */
+.form-content {
+  display: flex;
+  gap: 30px;
+  margin-top: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* upload */
+.upload-box {
+  width: 150px;
+  height: 150px;
+  background: #efe3c2;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* input */
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.inputs input,
+.inputs textarea {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  width: 250px;
+}
+
+.inputs textarea {
+  height: 100px;
+}
+
+.inputs button {
+  background: #9ac24c;
+  border: none;
+  padding: 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  color: white;
+}

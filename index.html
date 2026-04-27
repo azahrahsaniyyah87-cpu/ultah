@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Envelope Invitation</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Princess+Sofia&family=Literata:ital,wght@0,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <div class="envelope" onclick="openEnvelope(event)">
+
+        <!-- Tutup Amplop -->
+        <div class="flap">
+            <div class="flap-content">
+                <p class="to">To. My Dearest Friends</p>
+                <h2 class="title">Carmen's Birthday<br>Invitation</h2>
+            </div>
+
+            <!-- Pita -->
+            <div class="ribbon">
+                <img src="pita.png" alt="ribbon">
+            </div>
+        </div>
+
+        <div class="letter">
+            <div class="card" id="cardContent">
+                <h2 class="rsvp-title">RSVP</h2>
+                <p class="desc">Will you join my 20th birthday party?</p>
+                <input type="text" placeholder="Name..." class="input-name">
+                <p class="question">Will you attend?</p>
+
+                <label class="radio">
+                    <input type="radio" name="attend">
+                    Yes, I'll be there!
+                </label>
+
+                <label class="radio">
+                    <input type="radio" name="attend">
+                    No, I can't make it
+                </label>
+
+                <button class="btn" onclick="confirmRSVP(event)">Confirm</button>
+
+                <!-- Hiasan kamu -->
+                <img src="strawberry.png" class="strawberry">
+                <img src="heart.png" class="heart">
+                <img src="cat.png" class="cat">
+
+            </div>
+        </div>
+
+        <!-- Badan Amplop -->
+        <div class="body">
+            <p class="from">From. Carmen</p>
+        </div>
+    </div>
+
+    <p class="click-text">Click the envelope</p>
+</div>
+
+
+
+<script>
+function openEnvelope(e) {
+    // kalau yang diklik BUKAN bagian dalam surat
+    if (!e.target.closest('.card')) {
+        document.querySelector('.envelope').classList.toggle('open');
+    }
+}
+
+function confirmRSVP(e) {
+    e.stopPropagation(); // ⛔ hentikan klik ke envelope
+
+    const card = document.getElementById("cardContent");
+
+    card.innerHTML = `
+        <h2 class="thank-title">Thank You!</h2>
+        <p class="thank-text">Let’s continue to the celebration 🎉</p>
+
+        <button class="enter-btn" onclick="goToMain(event)">
+            Enter the Party
+        </button>
+    `;
+}
+
+function goToMain(e) {
+    window.location.href = "main.html";
+    e.stopPropagation();
+
+    document.querySelector('.container').style.display = "none";
+    document.getElementById('mainPage').style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
